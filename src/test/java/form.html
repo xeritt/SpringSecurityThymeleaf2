@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+    <title>Кол-во консультаций и обращений по регионам</title>
+    <link rel="stylesheet" type="text/css" media="all"  href="/css/main.css" />
+</head>
+<body onload="getDate()">
+
+<form action="/request/mfc_count_consservice" method="post">
+    <input type="hidden" name="_csrf" value="GCWSEdcwORAfaCYz9NZR8raVEzNMSbk68RP2YV44DrzP_ZnzLhGqKLNVWHEyCkICxftlwYClPgoqeIEXx3aQUWoKP472zf2Q"/>
+    <div><label>Дата начала:</label><input id="startdate" type="date" name="startdate" required=""/></div>
+    <div><label>Дата окончания:</label><input id="enddate" type="date" name="enddate"  required=""/></div>
+    <div><input type="submit" value="Выполнить"/></div>
+</form>
+
+<script>
+    function getDate(){
+        let curr = new Date()
+        const year = curr.getFullYear()
+        const month = String(curr.getMonth() + 1).padStart(2, '0')
+        //const day = String(curr.getDate()).padStart(2, '0')
+
+        let first = curr.getDate() - curr.getDay()
+        first = first - 6
+        let firstdayOb = new Date(curr.setDate(first))
+        const day1 = String(firstdayOb.getDate()).padStart(2, '0')
+
+        let firstday = firstdayOb.toUTCString()
+        let firstdayTemp = firstdayOb
+        //let lastday = new Date(firstdayTemp.setDate(firstdayTemp.getDate() + 6 )).toUTCString()
+        let lastday = new Date(firstdayTemp.setDate(firstdayTemp.getDate() + 6 ))
+        const day2 = String(lastday.getDate()).padStart(2, '0')
+
+        const startDateFormated = `${year}-${month}-${day1}`
+        const endDateFormated = `${year}-${month}-${day2}`
+        let startdate = document.getElementById("startdate")
+        startdate.value = startDateFormated
+        let enddate = document.getElementById("enddate")
+        enddate.value = endDateFormated
+    }
+
+</script>
+</body>
+</html>

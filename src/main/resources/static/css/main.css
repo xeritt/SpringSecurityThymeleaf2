@@ -1,0 +1,26 @@
+:root {
+  --main-padding: 5px;
+  --main-margin: 5px;
+}
+
+body{
+    width: fit-content;
+    margin: 0 auto;
+    padding: var(--main-padding);
+}
+
+form {
+    border: 1px solid gray;
+    padding: var(--main-padding);
+}
+
+.no-border{
+    border: 0px solid gray;
+}
+
+form div{
+    display: flex;
+    justify-content: space-between;
+    padding: var(--main-padding);
+    margin: var(--main-margin);
+}

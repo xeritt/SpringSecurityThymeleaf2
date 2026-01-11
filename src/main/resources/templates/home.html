@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="https://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity3" lang="ru">
+<head>
+    <title>Сервис для МДМ2</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/main.css}" />
+</head>
+<body onload="getDate()">
+<h2>Запросы</h2>
+<ol>
+    <li><a th:href="@{/hello}">Hello</a></li>
+    <li><a th:href="@{/request/version}">Версия бд</a></li>
+</ol>
+<hr />
+<form th:action="@{/logout}" method="post" class="no-border">
+    <div>
+        <input type="submit" value="Выйти" />
+        <label><span id="date"></span></label>
+    </div>
+</form>
+<script>
+function getDate(){
+    let today = new Date();
+    let el = document.getElementById("date");
+    el.innerHTML += today.getFullYear();
+}
+</script>
+</body>
+</html>
